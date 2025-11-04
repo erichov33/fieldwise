@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FieldWise – AI Advisor for Farmers
 
-## Getting Started
+Mobile-first webapp for smallholder farmers in South Africa. Hybrid chat advisor with guided topics, simulated photo diagnosis, and external data integrations.
 
-First, run the development server:
+## Tech
+
+- Next.js (App Router), TypeScript
+- Tailwind CSS
+- Hugging Face Inference API (Llama 3)
+- APIs: Open-Meteo (weather), OpenFarm (crop guides), optional commodities API (market)
+
+## Env
+
+Copy `.env.local.example` to `.env.local` and fill values:
+
+- `HUGGINGFACE_API_KEY` — required for real AI responses
+- `COMMODITIES_API_KEY` — optional market data
+- `NEXT_PUBLIC_BASE_URL` — optional, defaults to same-origin during runtime
+
+## Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Push to a Git repo and import in Vercel.
+- Add environment variables in Vercel project settings.
+- No special config needed; Next.js defaults work.
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Photo-based diagnosis is simulated for MVP.
+- Session data (user info, chat) is stored in localStorage only.
+- Sources are shown when external APIs are used.
+- UI is minimalist and mobile-first with institutional styling.

@@ -1,0 +1,14 @@
+
+> fieldwise@0.1.0 dev
+> next dev --turbopack
+
+   ▲ Next.js 15.5.4 (Turbopack)
+   - Local:        http://localhost:3020
+   - Network:      http://192.168.1.161:3020
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 888ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1486ms
+ HEAD / 200 in 1696ms
