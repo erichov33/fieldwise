@@ -1,0 +1,47 @@
+name: Build & Push Docker Image
+
+on:
+  push:
+    branches: [main, staging]
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Build Next (production)
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build & Push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            hoveeric/fieldwise:${{ github.ref_name }}
+            hoveeric/fieldwise:${{ github.sha }}
+          cache-from: type=registry,ref=hoveeric/fieldwise:cache
+          cache-to: type=registry,ref=hoveeric/fieldwise:cache,mode=max

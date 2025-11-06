@@ -1,0 +1,13 @@
+# Node/Next build artifacts
+node_modules
+.npmrc
+.next/cache
+# Local logs and runtime files
+dev.log
+nohup.out
+*.log
+# Git/IDE
+.git
+.github
+.vscode
+.DS_Store
